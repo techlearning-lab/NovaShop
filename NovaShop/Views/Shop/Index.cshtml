@@ -4,12 +4,54 @@
     ViewData["Title"] = "Shop";
 }
 
-<h1>Shop</h1>
-@foreach (var product in Model)
-{
-    <div>
-        <h3>@product.Name</h3>
-        <p>@product.CategoryName</p>
-        <p>@product.Price.ToString("C")</p>
+<div class="shop-container">
+
+    <div class="shop-header">
+        <h1>Shop</h1>
+        <p>Explore our latest products</p>
     </div>
-}
+
+    <div class="product-grid">
+
+        @foreach (var product in Model)
+        {
+            <div class="product-card">
+
+                <div class="product-image">
+                    <img src="/images/products/@product.ImageUrl"
+                         alt="@product.Name" />
+                </div>
+
+                <div class="product-info">
+
+                    <span class="product-category">
+                        @product.CategoryName
+                    </span>
+
+                    <h3 class="product-name">
+                        @product.Name
+                    </h3>
+
+                    <div class="product-card-bottom">
+
+                        <span class="product-price">
+                            @product.Price.ToString("C")
+                        </span>
+
+                        <a asp-controller="Shop"
+                           asp-action="Details"
+                           asp-route-id="@product.Id"
+                           class="btn-details">
+                            Details
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>

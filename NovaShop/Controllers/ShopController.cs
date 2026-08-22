@@ -16,5 +16,17 @@ namespace NovaShop.Controllers
             var products = await _productService.GetAllProductsAsync();
             return View(products);
         }
+
+        public async Task<IActionResult> Details(int id)
+        {
+            var product = await _productService.GetProductByIdAsync(id);
+            if (product == null)
+            {
+                return NotFound();
+            }
+            return View(product);
+        }
     }
+
+   
 }
