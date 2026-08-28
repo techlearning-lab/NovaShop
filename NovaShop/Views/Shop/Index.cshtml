@@ -11,47 +11,84 @@
         <p>Explore our latest products</p>
     </div>
 
-    <div class="product-grid">
+    <form asp-controller="Shop"
+          asp-action="Index"
+          method="get"
+          class="shop-search">
 
-        @foreach (var product in Model)
+        <input type="text"
+               name="searchTerm"
+               value="@ViewBag.SearchTerm"
+               placeholder="Search products..."
+               class="search-input" />
+
+        <button type="submit"
+                class="search-button">
+            Search
+        </button>
+
+        @if (!string.IsNullOrWhiteSpace(ViewBag.SearchTerm))
         {
-            <div class="product-card">
+            <a asp-controller="Shop"
+               asp-action="Index"
+               class="clear-search">
+                Clear
+            </a>
+        }
 
-                <div class="product-image">
-                    <img src="/images/products/@product.ImageUrl"
-                         alt="@product.Name" />
-                </div>
 
-                <div class="product-info">
+    </form>
 
-                    <span class="product-category">
-                        @product.CategoryName
-                    </span>
+    @if (Model.Any())
+    {
+        <div class="product-grid">
 
-                    <h3 class="product-name">
-                        @product.Name
-                    </h3>
+            @foreach (var product in Model)
+            {
+                <div class="product-card">
 
-                    <div class="product-card-bottom">
+                    <div class="product-image">
+                        <img src="/images/products/@product.ImageUrl"
+                        alt="@product.Name" />
+                    </div>
 
-                        <span class="product-price">
-                            @product.Price.ToString("C")
+                    <div class="product-info">
+
+                        <span class="product-category">
+                            @product.CategoryName
                         </span>
 
-                        <a asp-controller="Shop"
-                           asp-action="Details"
-                           asp-route-id="@product.Id"
-                           class="btn-details">
-                            Details
-                        </a>
+                        <h3 class="product-name">
+                            @product.Name
+                        </h3>
+
+                        <div class="product-card-bottom">
+
+                            <span class="product-price">
+                                @product.Price.ToString("C")
+                            </span>
+
+                            <a asp-controller="Shop"
+                            asp-action="Details"
+                            asp-route-id="@product.Id"
+                            class="btn-details">
+                                Details
+                            </a>
+
+                        </div>
 
                     </div>
 
                 </div>
+            }
 
-            </div>
-        }
-
-    </div>
-
+        </div>
+    }
+    else
+    {
+        <div class="no-results">
+            <h3>No products found</h3>
+            <p>Try searching for something else</p>
+        </div>
+    }
 </div>

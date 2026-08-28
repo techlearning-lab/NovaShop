@@ -47,6 +47,34 @@ namespace NovaShop.Services
                 .FirstOrDefaultAsync();
         }
 
+        public async Task<List<ProductViewModel>> SearchProductsAsync(string searchTerm)
+        {
+            var query = _context.Products
+    .Include(p => p.Category)
+    .AsQueryable();
+            query = query.Where(p =>
+            p.Name.Contains(searchTerm) ||
+            (p.Description != null && 
+            p.Description.Contains(searchTerm)));
+
+            return await query
+                .Select(p => new ProductViewModel
+            {
+                Id = p.Id,
+                Name = p.Name,
+                Price = p.Price,
+                ImageUrl = p.ImageUrl,
+                CategoryName = p.Category != null
+            ? p.Category.Name
+            : string.Empty,
+                Description = p.Description
+            })
+            .ToListAsync();
+
+        }
+
+
+
 
     }
 }
