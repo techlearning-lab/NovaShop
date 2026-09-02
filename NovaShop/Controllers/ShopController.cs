@@ -13,22 +13,26 @@ namespace NovaShop.Controllers
             _productService = productService;
         }
 
-        public async Task<IActionResult> Index(string? searchTerm)
+        public async Task<IActionResult> Index(string? searchTerm,
+            int? categoryId)
         {
-            List<ProductViewModel> products;
+            var products = await _productService
+                .GetFilteredProductsAsync(searchTerm, categoryId);
 
-            if (string.IsNullOrWhiteSpace(searchTerm))
+            var categories = await _productService
+                .GetCategoriesAsync();
+
+            var viewModel = new ShopViewModel
             {
-                products = await _productService.GetAllProductsAsync();
-            }
-            else
-            {
-                products = await _productService.SearchProductsAsync(searchTerm);
-            }
+                Products = products,
+                Categories = categories,
+                SearchTerm = searchTerm,
+                CategoryId = categoryId
+            };
 
-            ViewBag.SearchTerm = searchTerm;
-
-            return View(products);
+            return View(viewModel);
+            
+            
         }
 
         public async Task<IActionResult> Details(int id)

@@ -1,4 +1,4 @@
-﻿@model IEnumerable<NovaShop.ViewModels.ProductViewModel>
+﻿@model NovaShop.ViewModels.ShopViewModel
 
 @{
     ViewData["Title"] = "Shop";
@@ -18,7 +18,7 @@
 
         <input type="text"
                name="searchTerm"
-               value="@ViewBag.SearchTerm"
+               value="@Model.SearchTerm"
                placeholder="Search products..."
                class="search-input" />
 
@@ -27,7 +27,8 @@
             Search
         </button>
 
-        @if (!string.IsNullOrWhiteSpace(ViewBag.SearchTerm))
+        @if (!string.IsNullOrWhiteSpace(Model.SearchTerm) 
+        || Model.CategoryId.HasValue)
         {
             <a asp-controller="Shop"
                asp-action="Index"
@@ -39,11 +40,34 @@
 
     </form>
 
-    @if (Model.Any())
+    <div class="category-filter">
+        <a asp-controller="Shop"
+           asp-action="Index"
+           asp-route-searchTerm="@Model.SearchTerm"
+           class="category-link 
+            @(Model.CategoryId == null ? "active" : "")">
+            All
+        </a>
+
+        @foreach (var category in Model.Categories)
+        {
+            <a asp-controller="Shop"
+           asp-action="Index"
+           asp-route-searchTerm="@Model.SearchTerm"
+           asp-route-categoryId="@category.Id"
+           class="category-link 
+            @(Model.CategoryId == category.Id ? "active" : "")">
+
+            @category.Name
+            </a>
+        }
+        </div>
+
+    @if (Model.Products.Any())
     {
         <div class="product-grid">
 
-            @foreach (var product in Model)
+            @foreach (var product in Model.Products)
             {
                 <div class="product-card">
 

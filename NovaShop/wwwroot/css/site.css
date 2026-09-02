@@ -1,33 +1,33 @@
 html {
-  font-size: 14px;
+    font-size: 14px;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+    html {
+        font-size: 16px;
+    }
 }
 
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
 
 html {
-  position: relative;
-  min-height: 100%;
+    position: relative;
+    min-height: 100%;
 }
 
 body {
-  margin-bottom: 60px;
+    margin-bottom: 60px;
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+    color: var(--bs-secondary-color);
+    text-align: end;
 }
 
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+    text-align: start;
 }
 
 /*Shop Page*/
@@ -153,6 +153,7 @@ body {
         height: 100%;
         object-fit: contain;
     }
+
 .product-details-info h1 {
     margin: 10px 0 20px;
 }
@@ -161,6 +162,7 @@ body {
     line-height: 1.7;
     color: #555;
 }
+
 .product-details-price {
     font-size: 1.6rem;
     font-weight: 600;
@@ -212,6 +214,7 @@ body {
         outline: none;
         border-color: #212529;
     }
+
 .search-button {
     padding: 10px 20px;
     border: none;
@@ -224,6 +227,7 @@ body {
     .search-button:hover {
         opacity: 0.9;
     }
+
 .clear-search {
     display: flex;
     align-items: center;
@@ -249,10 +253,31 @@ body {
         color: #6c757d;
     }
 
+/*Category Filter*/
+.category-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
 
+.category-link {
+    padding: 8px 16px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    text-decoration: none;
+    color: #333;
+    background: #fff;
+    transition: 0.2s ease;
+}
 
+    .category-link:hover {
+        background: #f5f5f5;
+        color: #000;
+    }
 
-
-
-
-
+    .category-link.active {
+        background: #212529;
+        border-color: #212529;
+        color: #fff;
+    }

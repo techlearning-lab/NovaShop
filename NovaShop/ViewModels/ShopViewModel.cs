@@ -1,0 +1,18 @@
+﻿using NovaShop.Models;
+
+namespace NovaShop.ViewModels
+{
+    public class ShopViewModel
+    {
+        public List<ProductViewModel>
+            Products
+        { get; set; } = new();
+
+        public List<CategoryViewModel>
+            Categories { get; set; } = new();
+
+        public string? SearchTerm { get; set; }
+
+        public int? CategoryId { get; set; }
+    }
+}

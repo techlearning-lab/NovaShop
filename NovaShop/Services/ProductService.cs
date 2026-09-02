@@ -8,7 +8,7 @@ namespace NovaShop.Services
     {
         private readonly ApplicationDbContext _context;
         public ProductService(ApplicationDbContext context)
-        { 
+        {
             _context = context;
         }
 
@@ -31,18 +31,18 @@ namespace NovaShop.Services
         public async Task<ProductViewModel?> GetProductByIdAsync(int id)
         {
             return await _context.Products
-                .Include (p => p.Category)
-                .Where (p => p.Id == id)
-                .Select(p=> new ProductViewModel
+                .Include(p => p.Category)
+                .Where(p => p.Id == id)
+                .Select(p => new ProductViewModel
                 {
                     Id = p.Id,
-                    Name= p.Name,
+                    Name = p.Name,
                     Price = p.Price,
                     ImageUrl = p.ImageUrl,
                     Description = p.Description,
                     CategoryName = p.Category != null
                     ? p.Category.Name
-                    :string.Empty
+                    : string.Empty
                 })
                 .FirstOrDefaultAsync();
         }
@@ -54,26 +54,74 @@ namespace NovaShop.Services
     .AsQueryable();
             query = query.Where(p =>
             p.Name.Contains(searchTerm) ||
-            (p.Description != null && 
+            (p.Description != null &&
             p.Description.Contains(searchTerm)));
 
             return await query
                 .Select(p => new ProductViewModel
-            {
-                Id = p.Id,
-                Name = p.Name,
-                Price = p.Price,
-                ImageUrl = p.ImageUrl,
-                CategoryName = p.Category != null
+                {
+                    Id = p.Id,
+                    Name = p.Name,
+                    Price = p.Price,
+                    ImageUrl = p.ImageUrl,
+                    CategoryName = p.Category != null
             ? p.Category.Name
             : string.Empty,
-                Description = p.Description
-            })
+                    Description = p.Description
+                })
             .ToListAsync();
 
         }
 
+        public async Task<List<CategoryViewModel>> GetCategoriesAsync()
+        {
+            return await _context.Categories
+                .OrderBy(c => c.Name)
+                .Select(c => new CategoryViewModel
+                {
+                    Id = c.Id,
+                    Name = c.Name
+                }).ToListAsync();
+        }
 
+        public async Task<List<ProductViewModel>>
+            GetFilteredProductsAsync(
+            string? searchTerm,
+            int? categoryId)
+        {
+            var query = _context.Products
+                .Include(p => p.Category)
+                .AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(searchTerm))
+            {
+                query = query.Where(p =>
+                p.Name.Contains(searchTerm) ||
+                (p.Description != null &&
+                p.Description.Contains(searchTerm)));
+            }
+
+            if (categoryId.HasValue)
+            {
+                query = query.Where(
+                    p =>
+                    p.CategoryId == categoryId.Value);
+            }
+
+            return await query
+                .Select(p => new ProductViewModel
+                {
+                    Id = p.Id,
+                    Name = p.Name,
+                    Price = p.Price,
+                    ImageUrl = p.ImageUrl,
+                    CategoryName = p.Category != null
+            ? p.Category.Name
+            : string.Empty,
+                    Description = p.Description
+
+                }).ToListAsync();
+        }
 
 
     }
