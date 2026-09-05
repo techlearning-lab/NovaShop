@@ -87,7 +87,8 @@ namespace NovaShop.Services
         public async Task<List<ProductViewModel>>
             GetFilteredProductsAsync(
             string? searchTerm,
-            int? categoryId)
+            int? categoryId,
+            string? sortBy)
         {
             var query = _context.Products
                 .Include(p => p.Category)
@@ -107,6 +108,17 @@ namespace NovaShop.Services
                     p =>
                     p.CategoryId == categoryId.Value);
             }
+
+            query = sortBy switch
+            {
+                "name-az" => query.OrderBy(p => p.Name),
+                "name-za" => query.OrderByDescending(p => p.Name),
+                "price-low" => query.OrderBy(p => p.Price),
+                "price-high" => query.OrderByDescending(p => p.Price),
+                _ => query.OrderBy(p => p.Name)
+            };
+
+
 
             return await query
                 .Select(p => new ProductViewModel

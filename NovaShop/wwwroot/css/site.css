@@ -281,3 +281,26 @@ body {
         border-color: #212529;
         color: #fff;
     }
+
+
+/*Product Sorting*/
+
+.sort-form {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+    .sort-form label {
+        font-weight: 500;
+    }
+
+.sort-select {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+}
