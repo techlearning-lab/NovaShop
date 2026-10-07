@@ -36,6 +36,20 @@
                    value="@Model.SortBy" />
         }
 
+        @if(Model.MinPrice.HasValue)
+            {
+                <input type="hidden"
+                    name="minPrice"
+                    value="@Model.MinPrice"/>
+            }
+
+        @if(Model.MaxPrice.HasValue)
+            {
+                <input type="hidden"
+                    name="maxPrice"
+                    value="@Model.MaxPrice"/>
+            }
+
         <button type="submit"
                 class="search-button">
             Search
@@ -43,7 +57,9 @@
 
         @if (!string.IsNullOrWhiteSpace(Model.SearchTerm)
         || Model.CategoryId.HasValue 
-        || !string.IsNullOrWhiteSpace(Model.SortBy))
+        || !string.IsNullOrWhiteSpace(Model.SortBy)
+        || Model.MinPrice.HasValue
+        || Model.MaxPrice.HasValue)
         {
             <a asp-controller="Shop"
                asp-action="Index"
@@ -60,6 +76,8 @@
            asp-action="Index"
            asp-route-searchTerm="@Model.SearchTerm"
            asp-route-sortBy="@Model.SortBy"
+           asp-route-minPrice="@Model.MinPrice"
+           asp-route-maxPrice="@Model.MaxPrice"
            class="category-link
             @(Model.CategoryId == null ? "active" : "")">
             All
@@ -72,6 +90,8 @@
                asp-route-searchTerm="@Model.SearchTerm"
                asp-route-categoryId="@category.Id"
                asp-route-sortBy="@Model.SortBy"
+               asp-route-minPrice="@Model.MinPrice"
+               asp-route-maxPrice="@Model.MaxPrice"
                class="category-link
                 @(Model.CategoryId == category.Id ? "active" : "")">
 
@@ -79,6 +99,49 @@
             </a>
         }
     </div>
+
+    <form asp-controller="Shop"
+    asp-action="Index"
+    method="get"
+    class="price-filter-form">
+
+    <input type="hidden"
+        name="searchTerm"
+        value="@Model.SearchTerm"/>
+
+        @if (Model.CategoryId.HasValue)
+            {
+                <input type="hidden"
+                    name="categoryId"
+                    value="@Model.CategoryId"/>
+            }
+
+        @if(!string.IsNullOrWhiteSpace(Model.SortBy))
+            {
+                <input type="hidden"
+                    name="sortBy"
+                    value="@Model.SortBy"/>
+            }
+
+    <input type="number"
+        name="minPrice"
+        value="@Model.MinPrice"
+        min="0"
+        step="0.01"
+        class="price-input"/>
+
+    <input type="number"
+        name="maxPrice"
+        value="@Model.MaxPrice"
+        min="0"
+        step="0.01"
+        class="price-input"/>
+
+    <button type="submit" class="price-filter-btn">
+        Apply
+    </button>
+
+    </form>
 
     <form asp-controller="Shop"
           asp-action="Index"
@@ -95,6 +158,20 @@
                    name="categoryId"
                    value="@Model.CategoryId" />
         }
+
+        @if(Model.MinPrice.HasValue)
+            {
+                <input type="hidden"
+                    name="minPrice"
+                    value="@Model.MinPrice"/>
+            }
+
+        @if (Model.MaxPrice.HasValue)
+            {
+                <input type="hidden"
+                    name="maxPrice"
+                    value="@Model.MaxPrice"/>
+            }
 
         <label for="sortBy">Sort By:</label>
 

@@ -14,10 +14,11 @@ namespace NovaShop.Controllers
         }
 
         public async Task<IActionResult> Index(string? searchTerm,
-            int? categoryId, string? sortBy)
+            int? categoryId, string? sortBy, decimal? minPrice, decimal? maxPrice)
         {
             var products = await _productService
-                .GetFilteredProductsAsync(searchTerm, categoryId, sortBy);
+                .GetFilteredProductsAsync(searchTerm, categoryId, sortBy,
+                minPrice, maxPrice);
 
             var categories = await _productService
                 .GetCategoriesAsync();
@@ -28,7 +29,9 @@ namespace NovaShop.Controllers
                 Categories = categories,
                 SearchTerm = searchTerm,
                 CategoryId = categoryId,
-                SortBy = sortBy
+                SortBy = sortBy,
+                MinPrice = minPrice,
+                MaxPrice = maxPrice
             };
 
             return View(viewModel);

@@ -304,3 +304,24 @@ body {
     background: #fff;
     cursor: pointer;
 }
+
+/*Price Filter*/
+.price-filter-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.price-input {
+    width: 130px;
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+.price-filter-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+

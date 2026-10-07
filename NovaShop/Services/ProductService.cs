@@ -88,7 +88,9 @@ namespace NovaShop.Services
             GetFilteredProductsAsync(
             string? searchTerm,
             int? categoryId,
-            string? sortBy)
+            string? sortBy,
+            decimal? minPrice,
+            decimal? maxPrice)
         {
             var query = _context.Products
                 .Include(p => p.Category)
@@ -107,6 +109,16 @@ namespace NovaShop.Services
                 query = query.Where(
                     p =>
                     p.CategoryId == categoryId.Value);
+            }
+
+            if (minPrice.HasValue)
+            {
+                query = query.Where(p=>p.Price >= minPrice.Value);
+            }
+
+            if(maxPrice.HasValue)
+            {
+                query = query.Where(p=>p.Price <= maxPrice.Value);
             }
 
             query = sortBy switch
