@@ -90,7 +90,9 @@ namespace NovaShop.Services
             int? categoryId,
             string? sortBy,
             decimal? minPrice,
-            decimal? maxPrice)
+            decimal? maxPrice,
+            int page,
+            int pageSize)
         {
             var query = _context.Products
                 .Include(p => p.Category)
@@ -130,7 +132,7 @@ namespace NovaShop.Services
                 _ => query.OrderBy(p => p.Name)
             };
 
-
+            query = query.Skip((page-1)*pageSize).Take(pageSize);
 
             return await query
                 .Select(p => new ProductViewModel
@@ -145,6 +147,38 @@ namespace NovaShop.Services
                     Description = p.Description
 
                 }).ToListAsync();
+        }
+
+        public async Task<int> GetProductCountAsync(
+            string? searchTerm,
+            int? categoryId,
+            decimal? minPrice,
+            decimal? maxPrice)
+        {
+            var query = _context.Products.AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(searchTerm))
+            {
+                query = query.Where(p => p.Name.Contains(searchTerm) ||
+                (p.Description != null && p.Description.Contains(searchTerm)));
+            }
+
+            if (categoryId.HasValue)
+            {
+                query = query.Where(p => p.CategoryId == categoryId.Value);
+            }
+
+            if (minPrice.HasValue)
+            {
+                query = query.Where(p => p.Price >= minPrice.Value);
+            }
+
+            if (maxPrice.HasValue)
+            {
+                query = query.Where(p => p.Price <= maxPrice.Value);
+            }
+
+            return await query.CountAsync();
         }
 
 

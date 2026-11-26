@@ -325,3 +325,33 @@ body {
     cursor: pointer;
 }
 
+/*Pagination*/
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 30px 0;
+}
+
+.page-link {
+    padding: 8px 14px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #212529;
+    background-color: #fff;
+}
+
+    .page-link:hover {
+        background-color: #f1f1f1;
+    }
+
+    .page-link.active {
+        background-color: #212529;
+        color: #fff;
+        border-color: #212529;
+    }
+
+

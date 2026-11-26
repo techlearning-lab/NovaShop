@@ -14,11 +14,23 @@ namespace NovaShop.Controllers
         }
 
         public async Task<IActionResult> Index(string? searchTerm,
-            int? categoryId, string? sortBy, decimal? minPrice, decimal? maxPrice)
+            int? categoryId, string? sortBy, decimal? minPrice, decimal? maxPrice,
+            int page = 1)
         {
+            const int pageSize = 8;
+            if (page <1)
+            {
+                page = 1;
+            }
+
+            var totalProducts = await _productService.GetProductCountAsync(
+                searchTerm, categoryId, minPrice, maxPrice);
+
+            var totalPages = (int)Math.Ceiling(totalProducts / (double)pageSize);
+
             var products = await _productService
                 .GetFilteredProductsAsync(searchTerm, categoryId, sortBy,
-                minPrice, maxPrice);
+                minPrice, maxPrice, page, pageSize);
 
             var categories = await _productService
                 .GetCategoriesAsync();
@@ -31,7 +43,9 @@ namespace NovaShop.Controllers
                 CategoryId = categoryId,
                 SortBy = sortBy,
                 MinPrice = minPrice,
-                MaxPrice = maxPrice
+                MaxPrice = maxPrice,
+                CurrentPage = page,
+                TotalPages = totalPages
             };
 
             return View(viewModel);

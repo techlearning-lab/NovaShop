@@ -19,5 +19,8 @@ namespace NovaShop.ViewModels
 
         public decimal? MinPrice { get; set; }
         public decimal? MaxPrice { get; set; }
+
+        public int CurrentPage { get; set; }
+        public int TotalPages { get; set; }
     }
 }
