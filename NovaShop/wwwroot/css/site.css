@@ -354,4 +354,198 @@ body {
         border-color: #212529;
     }
 
+/* ==============================
+   Shopping Cart Page
+   ============================== */
 
+/* Cart Container */
+
+.product-details-info form {
+    margin-bottom: 12px;
+}
+.container.py-5:has(.cart-product-image),
+.container.py-5:has(.text-center.py-5.border.rounded) {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+    /* Page Heading */
+
+    .container.py-5:has(.cart-product-image) h2,
+    .container.py-5:has(.text-center.py-5.border.rounded) h2 {
+        font-size: 32px;
+        font-weight: 700;
+        color: #1f2937;
+    }
+
+    /* Cart Cards */
+
+    .container.py-5:has(.cart-product-image) .card {
+        background-color: #fff;
+        border: 1px solid #e5e7eb !important;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04) !important;
+        overflow: hidden;
+    }
+
+/* Cart Table */
+
+.table:has(.cart-product-image) {
+    margin-bottom: 0;
+}
+
+    .table:has(.cart-product-image) th {
+        background-color: #f8fafc;
+        color: #475569;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 18px 16px;
+        white-space: nowrap;
+    }
+
+    .table:has(.cart-product-image) td {
+        padding: 20px 16px;
+        vertical-align: middle;
+        color: #374151;
+        border-color: #f1f5f9;
+    }
+
+/* Product Image */
+
+.cart-product-image {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    background-color: #f8fafc;
+    border-radius: 8px;
+    padding: 5px;
+}
+
+/* Quantity Buttons */
+
+.table:has(.cart-product-image) .btn-outline-secondary.btn-sm {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    color: #374151;
+    background-color: #fff;
+    font-weight: 600;
+}
+
+    .table:has(.cart-product-image) .btn-outline-secondary.btn-sm:hover {
+        background-color: #eff6ff;
+        border-color: #2563eb;
+        color: #2563eb;
+    }
+
+/* Remove Button */
+
+.table:has(.cart-product-image) .btn-outline-danger {
+    border: none;
+    background-color: #fef2f2;
+    color: #dc2626;
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-size: 13px;
+}
+
+    .table:has(.cart-product-image) .btn-outline-danger:hover {
+        background-color: #dc2626;
+        color: #fff;
+    }
+
+/* Order Summary */
+
+.container.py-5:has(.cart-product-image) h5 {
+    font-size: 20px;
+    color: #1f2937;
+}
+
+.container.py-5:has(.cart-product-image) hr {
+    border-color: #e5e7eb;
+    opacity: 1;
+}
+
+/* Checkout Button */
+
+.container.py-5:has(.cart-product-image) .btn-primary {
+    background-color: #2563eb;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-weight: 600;
+}
+
+    .container.py-5:has(.cart-product-image) .btn-primary:hover {
+        background-color: #1d4ed8;
+    }
+
+    .container.py-5:has(.cart-product-image) .btn-primary:disabled {
+        background-color: #2563eb;
+        opacity: 0.6;
+    }
+
+/* Continue Shopping Button */
+
+.container.py-5:has(.cart-product-image) a.btn-outline-secondary {
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 10px 20px;
+    color: #374151;
+    font-weight: 500;
+}
+
+    .container.py-5:has(.cart-product-image) a.btn-outline-secondary:hover {
+        background-color: #f3f4f6;
+        color: #1f2937;
+    }
+
+/* Empty Cart */
+
+.container.py-5 > .text-center.py-5.border.rounded {
+    background-color: #fff;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 12px !important;
+    padding: 60px 20px !important;
+}
+
+    .container.py-5 > .text-center.py-5.border.rounded h4 {
+        font-weight: 600;
+        color: #1f2937;
+    }
+
+    .container.py-5 > .text-center.py-5.border.rounded .btn-primary {
+        background-color: #2563eb;
+        border: none;
+        border-radius: 8px;
+        padding: 12px 24px;
+        font-weight: 600;
+    }
+
+        .container.py-5 > .text-center.py-5.border.rounded .btn-primary:hover {
+            background-color: #1d4ed8;
+        }
+
+/* Responsive Layout */
+
+@media (max-width: 768px) {
+
+    .container.py-5:has(.cart-product-image) h2,
+    .container.py-5:has(.text-center.py-5.border.rounded) h2 {
+        font-size: 26px;
+    }
+
+    .cart-product-image {
+        width: 55px;
+        height: 55px;
+    }
+
+    .table:has(.cart-product-image) td,
+    .table:has(.cart-product-image) th {
+        padding: 12px;
+    }
+
+    
+}

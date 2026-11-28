@@ -4,6 +4,21 @@
     ViewData["Title"] = Model.Name;
 }
 
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show"
+         role="alert">
+
+        @TempData["SuccessMessage"]
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert">
+        </button>
+
+    </div>
+}
+
 <div class="product-details">
 
     <div class="product-details-image">
@@ -26,6 +41,21 @@
         <div class="product-details-price">
             @Model.Price.ToString("C")
         </div>
+
+        <form asp-controller="Cart"
+              asp-action="AddToCart"
+              method="post">
+
+            <input type="hidden"
+                   name="productId"
+                   value="@Model.Id" />
+
+            <button type="submit"
+                    class="search-button">
+                Add to Cart
+            </button>
+
+        </form>
 
         <a asp-controller="Shop"
            asp-action="Index"
